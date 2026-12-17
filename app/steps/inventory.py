@@ -3,7 +3,7 @@
 import altair as alt
 import streamlit as st
 
-from decision_app import ui, views
+from decision_app import live, ui, views
 
 up = ui.upstream()
 
@@ -48,40 +48,48 @@ st.caption(
     "Up and to the left is better. Each blue point is one DC service level and store fill target."
 )
 
-st.subheader("Order-up-to levels for the 30 planned items at the DC")
-service = st.select_slider(
-    "Cycle service level (chance a week ends without a stock-out)",
-    options=sorted(views.SERVICE_QUANTILES),
+st.subheader("Order-up-to levels for the 30 planned items at the DC (live)")
+fill = st.select_slider(
+    "Target fill rate (share of demand served from stock)",
+    options=[0.90, 0.92, 0.95, 0.97, 0.98, 0.99],
     value=0.95,
     format_func=lambda x: f"{x:.0%}",
 )
-policy = views.dc_policy(up, service)
+policy = ui.dc_policy(fill)
 rule_value, model_value = (
     policy["rule_avg_stock_value"].sum(),
     policy["model_avg_stock_value"].sum(),
 )
 c1, c2 = st.columns(2)
 c1.metric(
-    f"Forecast quantile at {service:.0%}",
+    f"Inventory library, {fill:.0%} fill target",
     ui.money(model_value),
     f"{model_value / rule_value - 1:+.0%} vs today's rule",
     delta_color="inverse",
 )
-c2.metric("Today's rule: 17 days of cover", ui.money(rule_value), delta_color="off")
+c2.metric(
+    "Today's rule: 17 days of cover",
+    ui.money(rule_value),
+    f"expected fill {ui.pct(live.demand_weighted_fill(policy, 'rule'))}",
+    delta_color="off",
+)
 st.caption(
-    "Average stock value, approximated as safety stock plus half a week's demand at unit cost. "
-    "Weekly review with a 3-day lead time, so each order covers 10 days: the engine's horizon. "
-    "Latest forecast origin. A cycle service level is not a fill rate: the library converts one "
-    "to the other, and that conversion is what its simulation checks."
+    "Computed now with `inventory_optimization`: each item's engine quantiles are fitted with a "
+    "normal, gamma or negative binomial distribution over the 10-day risk period (weekly "
+    "review, 3-day lead time), and the order-up-to level is the smallest that reaches the "
+    "target. Average stock is safety stock plus half a week's demand, at unit cost. The rule "
+    "over-protects these steady sellers: it buys about 99.9% fill. Core 2 found the fill "
+    "formula slightly optimistic under lost sales, which its simulation corrects."
 )
 ui.table(
     policy[
         [
             "item",
+            "family",
             "mean_10d",
             "rule_level",
             "model_level",
-            "model_safety",
+            "model_fill",
             "rule_avg_stock_value",
             "model_avg_stock_value",
         ]
@@ -90,7 +98,7 @@ ui.table(
         "mean_10d": "int",
         "rule_level": "int",
         "model_level": "int",
-        "model_safety": "int",
+        "model_fill": "pct",
         "rule_avg_stock_value": "money",
         "model_avg_stock_value": "money",
     },

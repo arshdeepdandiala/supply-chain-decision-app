@@ -63,16 +63,6 @@ def test_weekly_forecast_aligns_with_sales(up) -> None:
     assert 0.8 <= acc.loc["Forecasting engine", "inside_80_band"] <= 0.95
 
 
-def test_dc_policy_grows_with_service(up) -> None:
-    low, high = views.dc_policy(up, 0.90), views.dc_policy(up, 0.99)
-    assert len(low) == 30 and low["unit_cost"].notna().all()
-    assert (high["model_level"] >= low["model_level"]).all()
-    assert high["model_avg_stock_value"].sum() > low["model_avg_stock_value"].sum()
-    assert (low["rule_level"] == high["rule_level"]).all()  # the rule ignores the target
-    with pytest.raises(ValueError):
-        views.dc_policy(up, 0.5)
-
-
 def test_contract_split_adds_up(up) -> None:
     split = views.contract_split(up)
     assert split["share_of_spend"].sum() == pytest.approx(1.0)

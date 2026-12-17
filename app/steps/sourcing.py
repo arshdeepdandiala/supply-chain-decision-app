@@ -83,3 +83,49 @@ with right:
         'Tighter share caps ("always dual-source") lose expected profit and make the bad '
         "quarters worse: the bad quarters come from low demand, not supplier failures."
     )
+
+st.divider()
+st.subheader("Re-solve the contract live")
+st.write(
+    "Runs core 3's two-stage MILP now with HiGHS, on fewer sampled quarters than the study "
+    "(which plans on 200 and scores on 10,000), so expect results within about $1K of the table "
+    "above. Both plans are scored on the same 2,000 new quarters."
+)
+c1, c2 = st.columns(2)
+lam = c1.select_slider(
+    "Weight on the worst 5% of quarters (CVaR λ)", options=[0.0, 0.1, 0.25, 0.5], value=0.0
+)
+n = c2.select_slider("Sampled quarters to plan on", options=[30, 60, 100], value=60)
+if st.button("Re-solve sourcing", type="primary"):
+    with st.spinner("Solving the two-stage MILP (up to 20 s)..."):
+        st.session_state["sourcing_run"] = ui.sourcing(lam, n)
+run = st.session_state.get("sourcing_run")
+if run is not None:
+    st.caption(
+        f"Solved in {run.seconds:.1f} s, status {run.status}"
+        + (f", gap {run.mip_gap:.2%}" if run.mip_gap is not None else "")
+        + "."
+    )
+    ui.table(
+        run.summary[
+            [
+                "policy",
+                "exp_profit",
+                "worst5_profit",
+                "fill_rate",
+                "suppliers_used",
+                "contracted_units",
+            ]
+        ],
+        {
+            "exp_profit": "money",
+            "worst5_profit": "money",
+            "fill_rate": "pct",
+            "contracted_units": "int",
+        },
+    )
+    split = views.contract_split(up, run.allocation)
+    ui.table(
+        split[["supplier", "region", "items", "units", "spend", "share_of_spend"]],
+        {"units": "int", "spend": "money", "share_of_spend": "pct"},
+    )

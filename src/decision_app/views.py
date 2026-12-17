@@ -17,7 +17,6 @@ from decision_app.upstream import Upstream
 REVIEW_DAYS = 7  # weekly review at the DC
 LEAD_DAYS = 3  # supplier lead time; R + L = 10 days = the engine's forecast horizon
 RULE_DAYS = 17  # today's rule (core 1): stock up to 17 days of average demand
-SERVICE_QUANTILES = {0.90: "q90", 0.95: "q95", 0.98: "q98", 0.99: "q99"}
 FORECAST_VIEW = "Short stock-outs filled (runs up to 28 days)"  # core 1's headline demand view
 Z80 = 1.2816  # half-width of a normal 80% band, in standard deviations
 
@@ -162,40 +161,6 @@ def inventory_frontier(up: Upstream) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True).dropna()
 
 
-def dc_policy(up: Upstream, service: float = 0.95, origin: str | None = None) -> pd.DataFrame:
-    """Order-up-to levels for the 30 planned items at the CA DC from the engine's quantiles.
-
-    Weekly review (R = 7 days) with a 3-day lead time, so one order must cover R + L = 10 days:
-    exactly the engine's horizon. The model's level is the forecast quantile at the chosen
-    cycle service level; today's rule is 17 days of average demand. Average stock on hand is
-    approximated as safety stock plus half a week's demand.
-    """
-    if service not in SERVICE_QUANTILES:
-        raise ValueError(f"service must be one of {sorted(SERVICE_QUANTILES)}")
-    q = up.forecast_quantiles
-    origin = origin or max(q["origin"].astype(str))
-    q = q[q["origin"].astype(str) == origin].set_index("item_id")
-    cost = up.production_skus.set_index("item")["unit_cost"]
-    horizon = float(q["horizon_days"].iloc[0])
-    mean = q["mean"]
-    out = pd.DataFrame(
-        {
-            "mean_10d": mean,
-            "rule_level": mean * RULE_DAYS / horizon,
-            "model_level": q[SERVICE_QUANTILES[service]],
-            "unit_cost": cost.reindex(q.index),
-        }
-    )
-    half_week = 0.5 * mean * REVIEW_DAYS / horizon
-    for name in ("rule", "model"):
-        out[f"{name}_safety"] = out[f"{name}_level"] - mean
-        out[f"{name}_avg_stock_value"] = (out[f"{name}_safety"].clip(lower=0) + half_week) * out[
-            "unit_cost"
-        ]
-    out.index.name = "item"
-    return out.reset_index()
-
-
 # 3. Sourcing ------------------------------------------------------------------------------
 
 
@@ -246,9 +211,13 @@ def sourcing_tail_gain(up: Upstream) -> float:
     )
 
 
-def contract_split(up: Upstream) -> pd.DataFrame:
-    """The recommended contract: units and spend per supplier, with region and reliability."""
-    a = up.sourcing_allocation.assign(spend=lambda d: d["qty"] * d["unit_price"])
+def contract_split(up: Upstream, allocation: pd.DataFrame | None = None) -> pd.DataFrame:
+    """A contract's units and spend per supplier, with region and reliability.
+
+    Defaults to core 3's recommended contract; pass a live re-solve's allocation instead.
+    """
+    alloc = up.sourcing_allocation if allocation is None else allocation
+    a = alloc.assign(spend=lambda d: d["qty"] * d["unit_price"])
     by = a.groupby("supplier").agg(
         items=("product", "nunique"), units=("qty", "sum"), spend=("spend", "sum")
     )
