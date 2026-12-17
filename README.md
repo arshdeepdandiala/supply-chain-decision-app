@@ -4,3 +4,11 @@
 
 A Streamlit decision-support app that runs forecasting, inventory policy, sourcing and production planning as one
 weekly planning cycle, built on four connected repos. Work in progress: see the [plan](docs/plan.md).
+
+## Run it
+
+```bash
+pip install -e ".[dev]"
+streamlit run app/streamlit_app.py
+pytest
+```

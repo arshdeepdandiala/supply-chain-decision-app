@@ -49,6 +49,7 @@ SOURCING = "supplier-allocation-milp"
 PRODUCTION = "capacitated-lot-sizing"
 
 SOURCES = (
+    # Inputs: the hand-offs the contracts check.
     Source(
         ENGINE,
         "forecasts/quantiles.csv.gz",
@@ -72,6 +73,14 @@ SOURCES = (
     Source(PRODUCTION, "data/v2/resources.csv", "production_resources.csv", "production"),
     Source(PRODUCTION, "results/v2_rolling.csv", "production_rolling.csv", "production"),
     Source(PRODUCTION, "results/v2_sensitivity.csv", "production_sensitivity.csv", "production"),
+    # Published results the pages show next to each step's baseline (README headline numbers).
+    Source(
+        ENGINE, "results/quantile_policy_summary.csv", "forecast_policy_summary.csv", "forecast"
+    ),
+    Source(ENGINE, "results/fva.csv", "forecast_fva.csv", "forecast"),
+    Source(IOPT, "results/meio_v2.csv", "inventory_network.csv", "inventory"),
+    Source(SOURCING, "results/v2_two_stage.csv", "sourcing_policies.csv", "sourcing"),
+    Source(SOURCING, "results/v2_frontier.csv", "sourcing_frontier.csv", "sourcing"),
 )
 
 
