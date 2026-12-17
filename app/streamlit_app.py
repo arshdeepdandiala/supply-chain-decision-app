@@ -10,5 +10,6 @@ pages = [
     st.Page("steps/inventory.py", title="2. Inventory policy", icon="📦"),
     st.Page("steps/sourcing.py", title="3. Sourcing", icon="🤝"),
     st.Page("steps/production.py", title="4. Production", icon="🏭"),
+    st.Page("steps/scenarios.py", title="What if?", icon="🔀"),
 ]
 st.navigation(pages).run()

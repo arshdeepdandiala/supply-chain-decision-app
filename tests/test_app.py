@@ -46,3 +46,9 @@ def test_sourcing_resolve_button() -> None:
     at.button[0].click().run()
     assert not at.exception, at.exception
     assert any("Solved in" in c.value for c in at.caption)
+
+
+def test_scenario_page_lists_presets() -> None:
+    at = AppTest.from_file(str(PAGES / "scenarios.py"), default_timeout=60).run()
+    assert not at.exception, at.exception
+    assert len(at.radio[0].options) == 5

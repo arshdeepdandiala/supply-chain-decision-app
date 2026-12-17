@@ -115,11 +115,14 @@ def solve_sourcing(
     n_eval: int = EVAL_SCENARIOS,
     time_limit: float = SOURCING_SECONDS,
     level_factor: float = 1.0,
+    outage: str | None = None,
 ) -> SourcingRun:
     """Two-stage stochastic contract (CVaR weight ``lam``) vs the careful buyer.
 
     ``level_factor`` scales every item's demand level (a promo or a lost customer), so the
-    buyer, the plan and the scoring all see the same demand.
+    buyer, the plan and the scoring all see the same demand. ``outage`` names a supplier that
+    cannot take orders this quarter (known before contracting): its offers are removed for
+    both the buyer and the model.
     """
     from dataclasses import replace
 
@@ -128,6 +131,9 @@ def solve_sourcing(
     from supplier_allocation.scenarios import draw
     from supplier_allocation.stochastic import solve_two_stage
 
+    if outage is not None:
+        offers = up.sourcing_offers
+        up = _with(up, sourcing_offers=offers[offers["supplier"] != outage])
     inst = risk_instance(up)
     if level_factor != 1.0:
         model = replace(inst.demand_model, level=inst.demand_model.level * level_factor)
@@ -193,19 +199,26 @@ def solve_production(
     service_z: float = 1.65,
     budget: float = PRODUCTION_SECONDS,
     demand_factor: float = 1.0,
+    setup_cost_factor: float = 1.0,
 ) -> ProductionRun:
     """One 12-week plan from a forecast origin: the MIP heuristic vs MRP + capacity repair.
 
     As in core 4's rolling run: demand is the engine forecast in plant units, the plant starts
     with one week of average stock, and safety stock (z times the forecast error over the
     current week and the bulk lead time) is held back. ``service_z`` is set by the inventory
-    step's service target, so a higher target buys more buffer here too.
+    step's service target, so a higher target buys more buffer here too. ``demand_factor``
+    scales the plant's demand (a promo, or other customers filling the plant) and
+    ``setup_cost_factor`` every changeover's cost.
     """
     from lot_sizing import ml_rolling as mr
     from lot_sizing import mrp
     from lot_sizing import multilevel as ml
 
     p = plant(up)
+    if setup_cost_factor != 1.0:
+        from dataclasses import replace
+
+        p = replace(p, setup_cost=p.setup_cost * setup_cost_factor)
     mean, std = mr.forecast_tables(p, up.production_forecasts)
     mean, std = mean[origin_week] * demand_factor, std[origin_week] * demand_factor
     buffer = mr.safety_stock(std, frozen=0, z=service_z)
@@ -255,6 +268,9 @@ class CycleInputs:
     cvar_weight: float = 0.0  # sourcing: weight on the worst 5% of quarters
     origin_week: int = 0  # which week's forecast the plant plans from
     demand_factor: float = 1.0  # scales the forecast in every step (1.0 = as forecast)
+    outage_supplier: str | None = None  # sourcing: a supplier that cannot take orders
+    plant_load_factor: float = 1.0  # production only: other customers' load on the plant
+    setup_cost_factor: float = 1.0  # production only: cost of every changeover
 
 
 @dataclass
@@ -277,6 +293,8 @@ def run_cycle(
     up: Upstream,
     inputs: CycleInputs = CycleInputs(),
     production_seconds: float = PRODUCTION_SECONDS,
+    sourcing_scenarios: int = SAA_SCENARIOS,
+    eval_scenarios: int = EVAL_SCENARIOS,
 ) -> CycleResult:
     """Policy, sourcing and production on one forecast, each against its baseline."""
     seconds = {}
@@ -289,7 +307,14 @@ def run_cycle(
     policy = dc_policy_for_fill(_with(up, forecast_quantiles=q), inputs.fill_target, origin)
     seconds["Inventory policy"] = time.perf_counter() - t0
     t0 = time.perf_counter()
-    sourcing = solve_sourcing(up, inputs.cvar_weight, level_factor=inputs.demand_factor)
+    sourcing = solve_sourcing(
+        up,
+        inputs.cvar_weight,
+        n_scenarios=sourcing_scenarios,
+        n_eval=eval_scenarios,
+        level_factor=inputs.demand_factor,
+        outage=inputs.outage_supplier,
+    )
     seconds["Sourcing"] = time.perf_counter() - t0
     t0 = time.perf_counter()
     production = solve_production(
@@ -297,7 +322,8 @@ def run_cycle(
         inputs.origin_week,
         z_for_fill(inputs.fill_target),
         budget=production_seconds,
-        demand_factor=inputs.demand_factor,
+        demand_factor=inputs.demand_factor * inputs.plant_load_factor,
+        setup_cost_factor=inputs.setup_cost_factor,
     )
     seconds["Production"] = time.perf_counter() - t0
     return CycleResult(inputs, policy, sourcing, production, seconds)
