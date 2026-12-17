@@ -108,3 +108,20 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
   the plant's safety factor; all steps read the same forecast week. M4 adds the scenario knobs.
 - **A single 12-week plan from a standing start flatters the MIP** (about −55% vs MRP, mostly MRP's late orders in
   the first weeks). The page says so and points to the rolling study's −29% as the number to quote.
+
+## Changes after M4
+
+- **Five preset scenarios, one knob each** (`scenarios.py`), each re-running the whole cycle against the base case on
+  the same forecast week (week of 2016-02-29 by default). Results there:
+
+  | Scenario | What moves | Model's edge over today's rule |
+  | --- | --- | --- |
+  | Fill 95% → 98% | DC stock +23%; plant safety stock up | Inventory saving $12.2K → $9.5K (the rule ignores the target) |
+  | Demand +20% | DC stock +20%, profit +19%, plant cost +30% | Sourcing gain $7.8K → $5.7K; contract adds a supplier |
+  | Largest supplier (S5) out | Profit −2% | Sourcing gain $7.8K → $5.5K |
+  | Plant load 70% → 85% | Plant cost +42% | Saving grows (MRP has no slack to repair into) |
+  | Setup cost × 2 | Plant cost +61% | Saving grows |
+
+- **A supplier outage is known before contracting**: both the buyer and the model plan without it. An outage that
+  strikes after signing is core 3's disruption model, already inside every scored quarter.
+- Scenario answers are cached per setting, so a repeated what-if costs nothing.
