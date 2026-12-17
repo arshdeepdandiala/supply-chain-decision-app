@@ -86,3 +86,14 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
 - **The engine's DC contract is pinned to a commit**, not to v2.0.0: it was published after that tag (engine PR #15).
 - **Contracts are plain pandas checks**, not `pandera`: one fewer dependency, and each check reads as the rule it
   enforces.
+
+## Changes after M2
+
+- **The snapshot also carries each repo's headline results** (5 more files), so every page shows the published number
+  next to its baseline and `tests/test_views.py` holds it to the README.
+- **Inventory at the DC is computed in the app**, not published by core 2: order-up-to levels for the 30 items from
+  the engine's 10-day quantiles (R + L = 10 days), against the 17-days-of-cover rule. Core 2's own headline is its
+  DC + 4 stores network.
+- **At the DC, a naive forecast is hard to beat.** For the 30 steady sellers, last week's sales gives 12.3% next-week
+  WAPE against the engine's 13.6%. The forecast page says so; the engine's value is at store level and in its band.
+- **The week-by-week tank and line grid moves to M3**: it needs a live plan, which core 4 does not publish.

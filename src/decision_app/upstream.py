@@ -2,12 +2,28 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, fields
 from pathlib import Path
 
 import pandas as pd
 
 from decision_app.sources import OUT_DIR, SOURCES
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def snapshot_dir(in_dir: Path = OUT_DIR) -> Path:
+    """The snapshot folder, also when the app or tests run from outside the repo root."""
+    if not in_dir.is_absolute() and not in_dir.exists():
+        return REPO_ROOT / in_dir
+    return in_dir
+
+
+def manifest(in_dir: Path = OUT_DIR) -> dict:
+    """Each snapshot file's repo, ref, URL and SHA-256 (written by `decision_app.sources`)."""
+    return json.loads((snapshot_dir(in_dir) / "MANIFEST.json").read_text())
+
 
 _FIELDS = {src.name: src.name.removesuffix(".csv") for src in SOURCES}
 
@@ -31,6 +47,11 @@ class Upstream:
     production_resources: pd.DataFrame
     production_rolling: pd.DataFrame  # core 4 M4 results
     production_sensitivity: pd.DataFrame  # core 4 M5 results
+    forecast_policy_summary: pd.DataFrame  # core 1: policy cost under three demand views
+    forecast_fva: pd.DataFrame  # core 1: forecast value added, step by step
+    inventory_network: pd.DataFrame  # core 2: DC + 4 stores, v2 policies vs days-of-cover rule
+    sourcing_policies: pd.DataFrame  # core 3: buyer, EV MILP, capped EV, two-stage
+    sourcing_frontier: pd.DataFrame  # core 3: CVaR weight and share-cap sweeps
 
     @classmethod
     def from_tables(cls, tables: dict[str, pd.DataFrame]) -> Upstream:
@@ -38,6 +59,7 @@ class Upstream:
 
     @classmethod
     def load(cls, in_dir: Path = OUT_DIR) -> Upstream:
+        in_dir = snapshot_dir(in_dir)
         return cls(**{f.name: pd.read_csv(in_dir / f"{f.name}.csv") for f in fields(cls)})
 
     @property

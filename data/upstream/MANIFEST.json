@@ -135,6 +135,46 @@
       "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/results/v2_sensitivity.csv",
       "sha256": "9295f72362470cd06f12f08b2c5252ccb68099c0da5d249570bfb5e6685d27df",
       "step": "production"
+    },
+    "forecast_policy_summary.csv": {
+      "repo": "demand-forecast-replenishment",
+      "path": "results/quantile_policy_summary.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/demand-forecast-replenishment/v2.0.0/results/quantile_policy_summary.csv",
+      "sha256": "7651ca408ac018bdd7e7b7fad0d2f1c618bc13993f45e7b3dab8dc9ab325503c",
+      "step": "forecast"
+    },
+    "forecast_fva.csv": {
+      "repo": "demand-forecast-replenishment",
+      "path": "results/fva.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/demand-forecast-replenishment/v2.0.0/results/fva.csv",
+      "sha256": "5a65eed99ff302b3fb0efdc9136643f249999b0be4866b4e8fa78fce750c5c46",
+      "step": "forecast"
+    },
+    "inventory_network.csv": {
+      "repo": "inventory-optimization",
+      "path": "results/meio_v2.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/inventory-optimization/v2.0.0/results/meio_v2.csv",
+      "sha256": "0515748e5468474bd20a770b94531b44e548d5ed758f6b27d7e7dcecb1f63211",
+      "step": "inventory"
+    },
+    "sourcing_policies.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "results/v2_two_stage.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/results/v2_two_stage.csv",
+      "sha256": "572cf3f4b3528ec7e9a5ed2e86edf9c4f042d8ac085f0d30798d7e69673c52f4",
+      "step": "sourcing"
+    },
+    "sourcing_frontier.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "results/v2_frontier.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/results/v2_frontier.csv",
+      "sha256": "5e17e7b458ee894d841df1f49710bf446d554fea3d6ca80876b3f89734ad54aa",
+      "step": "sourcing"
     }
   }
 }
