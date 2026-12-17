@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from decision_app import contracts, ui, views
+from decision_app import contracts, live, ui, views
 from decision_app.contracts import ContractError
 from decision_app.upstream import manifest
 
@@ -36,6 +36,54 @@ st.graphviz_chart(
 for c in views.all_headlines(up):
     st.subheader(c.step)
     ui.comparison(c)
+
+st.divider()
+st.subheader("Run this week's cycle live")
+st.write(
+    "Re-solves inventory policy, sourcing and production with the core repos' own code, on one "
+    "forecast and the same assumptions, each against today's rule. Takes about half a minute."
+)
+c1, c2, c3 = st.columns(3)
+fill = c1.select_slider(
+    "Target fill rate", options=[0.90, 0.95, 0.98], value=0.95, format_func=lambda x: f"{x:.0%}"
+)
+lam = c2.select_slider("Sourcing: weight on worst quarters (λ)", options=[0.0, 0.25], value=0.0)
+dates = up.production_sales.drop_duplicates("week").set_index("week")["date"]
+week = c3.selectbox("Forecast of the week of", dates.index, format_func=lambda w: dates[w])
+if st.button("Run the cycle", type="primary"):
+    inputs = live.CycleInputs(fill_target=fill, cvar_weight=lam, origin_week=int(week))
+    with st.spinner("Policy, then sourcing, then production..."):
+        st.session_state["cycle"] = ui.cycle(inputs)
+res = st.session_state.get("cycle")
+if res is not None:
+    table = live.cycle_table(res)
+    ui.table(
+        table[
+            [
+                "step",
+                "measure",
+                "baseline",
+                "model",
+                "change",
+                "baseline_fill",
+                "model_fill",
+                "seconds",
+            ]
+        ],
+        {
+            "baseline": "money",
+            "model": "money",
+            "change": "pct",
+            "baseline_fill": "pct",
+            "model_fill": "pct",
+            "seconds": "float",
+        },
+    )
+    st.caption(
+        f"Fill target {res.inputs.fill_target:.0%} sets the DC's order-up-to levels and the "
+        f"plant's safety factor (z = {live.z_for_fill(res.inputs.fill_target):.2f}). Total "
+        f"{sum(res.seconds.values()):.0f} s. The step pages show the detail."
+    )
 
 st.divider()
 st.subheader("Hand-offs between the steps")

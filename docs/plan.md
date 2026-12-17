@@ -97,3 +97,14 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
 - **At the DC, a naive forecast is hard to beat.** For the 30 steady sellers, last week's sales gives 12.3% next-week
   WAPE against the engine's 13.6%. The forecast page says so; the engine's value is at store level and in its band.
 - **The week-by-week tank and line grid moves to M3**: it needs a live plan, which core 4 does not publish.
+
+## Changes after M3
+
+- **Live re-solves use the core repos' packages**, installed from their v2.0.0 tags: `inventory_optimization` for
+  the DC policy (now a fill-rate target, not a cycle service level), `supplier_allocation`'s two-stage MILP on 60
+  sampled quarters scored on 2,000 (the study: 200 and 10,000), and `lot_sizing`'s relax-and-fix + fix-and-optimize
+  with a 20 s budget next to MRP. A whole cycle takes about 25 s here.
+- **The chain is one set of assumptions** (`live.CycleInputs`): the fill target sets the DC's order-up-to levels and
+  the plant's safety factor; all steps read the same forecast week. M4 adds the scenario knobs.
+- **A single 12-week plan from a standing start flatters the MIP** (about −55% vs MRP, mostly MRP's late orders in
+  the first weeks). The page says so and points to the rolling study's −29% as the number to quote.

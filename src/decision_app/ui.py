@@ -6,6 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from decision_app import live
 from decision_app.upstream import Upstream
 from decision_app.views import Comparison
 
@@ -18,6 +19,29 @@ NEUTRAL_COLOR = "#8c8c8c"
 @st.cache_resource
 def upstream() -> Upstream:
     return Upstream.load()
+
+
+# Live re-solves, cached per setting: a second visitor with the same settings waits for nothing.
+
+
+@st.cache_data(show_spinner=False)
+def dc_policy(fill: float) -> pd.DataFrame:
+    return live.dc_policy_for_fill(upstream(), fill)
+
+
+@st.cache_data(show_spinner=False, max_entries=20)
+def sourcing(lam: float, n_scenarios: int) -> live.SourcingRun:
+    return live.solve_sourcing(upstream(), lam, n_scenarios)
+
+
+@st.cache_data(show_spinner=False, max_entries=20)
+def production(origin_week: int, budget: float) -> live.ProductionRun:
+    return live.solve_production(upstream(), origin_week, budget=budget)
+
+
+@st.cache_data(show_spinner=False, max_entries=10)
+def cycle(inputs: live.CycleInputs) -> live.CycleResult:
+    return live.run_cycle(upstream(), inputs)
 
 
 def money(x: float) -> str:
@@ -72,6 +96,9 @@ LABELS = {
     "model_level": "Model: order up to",
     "model_safety": "Model: safety stock",
     "rule_avg_stock_value": "Rule: avg stock $",
+    "rule_fill": "Rule fill",
+    "model_fill": "Model fill",
+    "family": "Fitted distribution",
     "model_avg_stock_value": "Model: avg stock $",
     "policy": "Policy",
     "exp_profit": "Expected profit",
@@ -80,6 +107,24 @@ LABELS = {
     "suppliers_used": "Suppliers",
     "contracted_units": "Units contracted",
     "scenario": "Scenario",
+    "supplier": "Supplier",
+    "region": "Region",
+    "items": "Items",
+    "units": "Units",
+    "spend": "Spend per quarter",
+    "share_of_spend": "Share of spend",
+    "planner": "Planner",
+    "total": "Planned cost, 12 weeks",
+    "late": "Late orders",
+    "setup": "Changeovers",
+    "holding": "Holding",
+    "overtime": "Overtime",
+    "seconds": "Seconds",
+    "measure": "Measure",
+    "baseline": "Today's rule",
+    "model": "Model",
+    "change": "Change",
+    "baseline_fill": "Rule fill",
     "mrp_total": "MRP cost",
     "mip_total": "MIP cost",
     "mrp_fill": "MRP fill",

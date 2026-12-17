@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-PAGES = Path(__file__).resolve().parents[1] / "app" / "pages"
+PAGES = Path(__file__).resolve().parents[1] / "app" / "steps"
 
 
 @pytest.mark.parametrize("page", sorted(p.name for p in PAGES.glob("*.py")))
@@ -38,3 +38,11 @@ def test_inventory_service_slider_changes_stock() -> None:
     at.select_slider[0].set_value(0.99).run()
     assert not at.exception
     assert at.metric[-2].value != before
+
+
+def test_sourcing_resolve_button() -> None:
+    at = AppTest.from_file(str(PAGES / "sourcing.py"), default_timeout=120).run()
+    at.select_slider[1].set_value(30)
+    at.button[0].click().run()
+    assert not at.exception, at.exception
+    assert any("Solved in" in c.value for c in at.caption)

@@ -12,8 +12,13 @@ authors = [{ name = "Arshdeep Singh" }]
 requires-python = ">=3.11"
 dependencies = [
     "altair>=5.0",
+    # The four core repos' packages, pinned to their releases (the engine is read as a file).
+    "inventory-optimization @ git+https://github.com/arshdeepdandiala/inventory-optimization@v2.0.0",
+    "lot-sizing @ git+https://github.com/arshdeepdandiala/capacitated-lot-sizing@v2.0.0",
+    "supplier-allocation @ git+https://github.com/arshdeepdandiala/supplier-allocation-milp@v2.0.0",
     "numpy>=1.26",
     "pandas>=2.1",
+    "scipy>=1.11",
     "streamlit>=1.50",
 ]
 
@@ -22,6 +27,9 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
 ]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/decision_app"]
