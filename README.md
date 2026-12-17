@@ -1,3 +1,6 @@
 # supply-chain-decision-app
 
-A Streamlit decision-support app that runs forecasting, inventory policy, sourcing and production planning as one weekly planning cycle. Work in progress.
+[![CI](https://github.com/arshdeepdandiala/supply-chain-decision-app/actions/workflows/ci.yml/badge.svg)](https://github.com/arshdeepdandiala/supply-chain-decision-app/actions/workflows/ci.yml)
+
+A Streamlit decision-support app that runs forecasting, inventory policy, sourcing and production planning as one
+weekly planning cycle, built on four connected repos. Work in progress: see the [plan](docs/plan.md).
