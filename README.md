@@ -3,6 +3,7 @@
 [![CI](https://github.com/arshdeepdandiala/supply-chain-decision-app/actions/workflows/ci.yml/badge.svg)](https://github.com/arshdeepdandiala/supply-chain-decision-app/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://supply-chain-decision-app-imjx6uvyz7mwkwbltap2mj.streamlit.app)
 
 A Streamlit decision-support app that runs one weekly planning cycle end to end: forecast, inventory policy,
 supplier contracts and the co-packer's production plan. Each step is a tested model from its own repo, run on the same
@@ -15,6 +16,8 @@ plant, dearer changeovers).
 > 91.9%; stochastic contracts earn **8% more profit** a quarter than a careful buyer; and the multi-level production
 > MIP costs **29% less** than MRP with capacity repair. The app shows where each edge holds up and where it shrinks:
 > losing the largest supplier cuts the sourcing edge from $7.8K to $5.5K a quarter.
+
+**Try it: [supply-chain-decision-app-imjx6uvyz7mwkwbltap2mj.streamlit.app](https://supply-chain-decision-app-imjx6uvyz7mwkwbltap2mj.streamlit.app)** (the free tier sleeps when idle; the first load takes a minute).
 
 ![Walkthrough](docs/figures/walkthrough.gif)
 
