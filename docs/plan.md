@@ -74,3 +74,15 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
 1. **Repo name:** `supply-chain-decision-app` (decided).
 2. **Live solves on the free tier:** keep them with reduced budgets (recommended) or precomputed only.
 3. **Package name:** `decision_app` (recommended) or match the repo name.
+
+## Changes after M1
+
+- **Hand-off 4 is a demand-consistency check, not a capacity check.** Core 3 buys finished items for one DC, while
+  core 4's co-packer makes them for about 20 DCs, so contracted volumes and the plant's material needs are not the
+  same quantity. The check that matters is that both steps plan the same items on the same engine demand: 13 weeks
+  of core 4's weekly forecast must equal core 3's quarterly level.
+- **Inputs are a committed snapshot** (`data/upstream/`, 0.8 MB), refreshed by `python -m decision_app.sources` and
+  validated before it is written. The app and CI need no network.
+- **The engine's DC contract is pinned to a commit**, not to v2.0.0: it was published after that tag (engine PR #15).
+- **Contracts are plain pandas checks**, not `pandera`: one fewer dependency, and each check reads as the rule it
+  enforces.

@@ -1,0 +1,140 @@
+{
+  "files": {
+    "forecast_quantiles.csv": {
+      "repo": "demand-forecast-replenishment",
+      "path": "forecasts/quantiles.csv.gz",
+      "ref": "9095f75c5fa79214a969272f65e308b73a5301bc",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/demand-forecast-replenishment/9095f75c5fa79214a969272f65e308b73a5301bc/forecasts/quantiles.csv.gz",
+      "sha256": "a0534ce887cedf16b35471a32872b9f43eaac0cda9b2ae2f39108720d2ff7487",
+      "step": "forecast"
+    },
+    "sourcing_items.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/items.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/items.csv",
+      "sha256": "b3f986cd2926a5ac515a2c1b3d45a8d09f2958f6b3115b080921f231992f331f",
+      "step": "sourcing"
+    },
+    "sourcing_demand_model.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/demand_model.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/demand_model.csv",
+      "sha256": "0dc35c1107101f1014318724c654e62ba8dfb9f13ff143e78b0b3e6d4230ef5b",
+      "step": "sourcing"
+    },
+    "sourcing_suppliers.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/suppliers.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/suppliers.csv",
+      "sha256": "72a7836445873766b7b0df9bf5aec2b3c2668138bb200acfab8810720454041d",
+      "step": "sourcing"
+    },
+    "sourcing_regions.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/regions.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/regions.csv",
+      "sha256": "dbf053f692e5b23c53fe2c7f8aa000dfac094553d02c2358a29a6b3ee4da39de",
+      "step": "sourcing"
+    },
+    "sourcing_offers.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/offers.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/offers.csv",
+      "sha256": "f769d155b9bf6f15d981364cd4e51979d8d9db9393b3f08ba7bc2bb9e7a9be65",
+      "step": "sourcing"
+    },
+    "sourcing_item_costs.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "data/v2/item_costs.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/data/v2/item_costs.csv",
+      "sha256": "54f756f089639243f0c6465ba1bce1498c31858c034058a439cc3eac92c43bc3",
+      "step": "sourcing"
+    },
+    "sourcing_allocation.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "results/v2_two_stage_allocation.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/results/v2_two_stage_allocation.csv",
+      "sha256": "fe3ecf6eb158c999c5474adcd5d9126ce88d9759f76d9a21f398e2df8da978b2",
+      "step": "sourcing"
+    },
+    "sourcing_baselines.csv": {
+      "repo": "supplier-allocation-milp",
+      "path": "results/v2_baselines.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/supplier-allocation-milp/v2.0.0/results/v2_baselines.csv",
+      "sha256": "5b9ab92baaf6bc8cf129ef9bc2fbfe48f162ea6cf9549fe6e9b728b67458c870",
+      "step": "sourcing"
+    },
+    "production_skus.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/skus.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/skus.csv",
+      "sha256": "379d79ea2371039ceb6a1e4d5c270a77fdd6b70dd43c15eefa71af898e6398ef",
+      "step": "production"
+    },
+    "production_forecasts.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/forecasts.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/forecasts.csv",
+      "sha256": "5e6b187c044139bde365be0e2f7405676f3dda98cc604715cb3ac24d640efc7f",
+      "step": "production"
+    },
+    "production_sales.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/sales_weekly.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/sales_weekly.csv",
+      "sha256": "77b54c1cf00885d8a9e5f4b7a98e529872fb94346de7387c7a207b519da2511a",
+      "step": "production"
+    },
+    "production_items.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/items.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/items.csv",
+      "sha256": "6c36d236066343a899d3627ad5a7c28940e63808634e423ef6ad0d6dbb9609cb",
+      "step": "production"
+    },
+    "production_bom.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/bom.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/bom.csv",
+      "sha256": "d2aa05c905228ac5e8a881ffdb9d9bfa7201eb3c62ac5fe10c1e5e9385024868",
+      "step": "production"
+    },
+    "production_resources.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "data/v2/resources.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/data/v2/resources.csv",
+      "sha256": "a5020b9be355dc8f00bdfdd2c76f0d2ac03af1d2a59bee11fdd0f7f6db295d1e",
+      "step": "production"
+    },
+    "production_rolling.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "results/v2_rolling.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/results/v2_rolling.csv",
+      "sha256": "f191a9e59825754a2ef8ba3860cbc8c9598a0abcd4e8ac9b9a049c19c7dfecc6",
+      "step": "production"
+    },
+    "production_sensitivity.csv": {
+      "repo": "capacitated-lot-sizing",
+      "path": "results/v2_sensitivity.csv",
+      "ref": "v2.0.0",
+      "url": "https://raw.githubusercontent.com/arshdeepdandiala/capacitated-lot-sizing/v2.0.0/results/v2_sensitivity.csv",
+      "sha256": "9295f72362470cd06f12f08b2c5252ccb68099c0da5d249570bfb5e6685d27df",
+      "step": "production"
+    }
+  }
+}
