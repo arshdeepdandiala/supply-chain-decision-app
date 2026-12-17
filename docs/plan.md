@@ -125,3 +125,10 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
 - **A supplier outage is known before contracting**: both the buyer and the model plan without it. An outage that
   strikes after signing is core 3's disruption model, already inside every scored quarter.
 - Scenario answers are cached per setting, so a repeated what-if costs nothing.
+
+## M5: ship
+
+- README in the portfolio template, with screenshots and a 35-second walkthrough GIF (`docs/figures/`), version 1.0.0.
+- `requirements.txt` installs the package (and its pinned core packages) for Streamlit Community Cloud, which reads it
+  ahead of `pyproject.toml`. Deploying needs the owner's sign-in at share.streamlit.io: main file
+  `app/streamlit_app.py`, Python 3.12.
