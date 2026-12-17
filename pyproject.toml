@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "decision-app"
-version = "0.1.0"
+version = "1.0.0"
 description = "Streamlit decision-support app: forecast, inventory policy, sourcing and production plan as one weekly planning cycle."
 readme = "README.md"
 license = { text = "MIT" }
