@@ -71,6 +71,6 @@ Each contract gets a schema (`pandera` or plain checks) and a test that the upst
 
 ## 6. Open decisions
 
-1. **Repo name** (decision card): `supply-chain-decision-app` recommended.
+1. **Repo name:** `supply-chain-decision-app` (decided).
 2. **Live solves on the free tier:** keep them with reduced budgets (recommended) or precomputed only.
 3. **Package name:** `decision_app` (recommended) or match the repo name.
