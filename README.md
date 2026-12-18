@@ -131,9 +131,13 @@ Each preset changes one assumption and re-runs the whole cycle against the base 
 
 ## 7. How to run
 
+The quickest test is the [live app](https://supply-chain-decision-app-imjx6uvyz7mwkwbltap2mj.streamlit.app). To run it on your own machine:
+
 ```bash
+git clone https://github.com/arshdeepdandiala/supply-chain-decision-app && cd supply-chain-decision-app
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"            # installs the core repos' packages from their release tags
-streamlit run app/streamlit_app.py
+streamlit run app/streamlit_app.py # opens http://localhost:8501
 pytest                             # 41 tests, about 1.5 minutes
 ```
 
